@@ -11,7 +11,7 @@ from schemas import CheckResult
 
 
 MEMORY_LESSONS = {
-    "accurate_grounded": "Keep every factual claim inside the approved reference facts.",
+    "accurate_grounded": "Keep every factual claim accurate and avoid unsupported statements.",
     "beginner_language": "Prefer short sentences and explain ideas as if the learner is starting from zero.",
     "teaches_by_example": "Always include one concrete example that shows the steps, not only a definition.",
     "jargon_explained": "Define each technical word in simple language before using it.",

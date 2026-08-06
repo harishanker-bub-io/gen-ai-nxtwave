@@ -23,7 +23,6 @@ class GeneratorService(Protocol):
         topic: str,
         audience: str,
         plan: TeachingPlan,
-        facts: str,
         memory_lessons: list[str],
         feedback: list[str],
         attempt: int,
@@ -38,7 +37,6 @@ class EvaluatorService(Protocol):
         audience: str,
         lesson: str,
         plan: TeachingPlan,
-        facts: str,
     ) -> EvaluationResult:
         ...
 
@@ -86,7 +84,6 @@ def build_graph(
             topic=state["topic"],
             audience=state["audience"],
             plan=state["plan"],
-            facts=state.get("facts", ""),
             memory_lessons=state.get("memory_lessons", []),
             feedback=state.get("feedback", []),
             attempt=attempt,
@@ -99,7 +96,6 @@ def build_graph(
             audience=state["audience"],
             lesson=state["lesson"],
             plan=state["plan"],
-            facts=state.get("facts", ""),
         )
         failed_checks = evaluation.failed_checks
         current_failed_ids = {check.check_id for check in failed_checks}

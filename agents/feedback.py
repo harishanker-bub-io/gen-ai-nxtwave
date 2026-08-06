@@ -6,7 +6,7 @@ from schemas import CheckResult, EvaluationResult
 
 
 CHECK_INSTRUCTIONS = {
-    "accurate_grounded": "Remove claims that are not supported by the approved RAG facts and explain the topic using those facts.",
+    "accurate_grounded": "Remove claims that are not accurate and avoid unsupported statements.",
     "beginner_language": "Replace difficult wording with short, familiar sentences for a learner starting from zero.",
     "teaches_by_example": "Add one concrete step-by-step example that shows the topic in a realistic learner situation.",
     "jargon_explained": "Define every technical term in simple words before using it again.",

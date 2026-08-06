@@ -59,7 +59,7 @@ class GeminiClient:
     ) -> ModelT:
         schema_json = schema.model_json_schema()
         config = self._types.GenerateContentConfig(
-            temperature=0.2,
+            temperature=0.3,
             response_mime_type="application/json",
             response_schema=schema_json,
         )

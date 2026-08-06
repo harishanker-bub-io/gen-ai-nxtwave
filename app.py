@@ -1,7 +1,6 @@
-from __future__ import annotations
-
 import argparse
 from datetime import datetime, timezone
+from typing import cast
 
 from agents.evaluator import EvaluatorAgent
 from agents.generator import GeneratorAgent
@@ -13,8 +12,8 @@ from config import (
     MAX_RETRIES,
     MEMORY_PATH,
     OUTPUTS_DIR,
-    REFERENCE_FACTS_PATH,
 )
+from graph.state import LessonState
 from graph.workflow import build_graph
 from memory.store import MemoryStore
 from utils.io import next_run_number, print_run_summary, save_lesson, write_json_atomic
@@ -30,29 +29,30 @@ def _build_services():
 
 
 def run_application(topic: str) -> int:
-    facts = REFERENCE_FACTS_PATH.read_text(encoding="utf-8")
     memory = MemoryStore(MEMORY_PATH)
     memory_lessons = memory.top_lessons()
     planner, generator, evaluator = _build_services()
     graph = build_graph(planner, generator, evaluator, max_retries=MAX_RETRIES)
 
     result = graph.invoke(
-        {
-            "topic": topic,
-            "audience": AUDIENCE,
-            "facts": facts,
-            "memory_lessons": memory_lessons,
-            "feedback": [],
-            "max_retries": MAX_RETRIES,
-            "rejection_log": [],
-        }
+        cast(
+            LessonState,
+            {
+                "topic": topic,
+                "audience": AUDIENCE,
+                "memory_lessons": memory_lessons,
+                "feedback": [],
+                "max_retries": MAX_RETRIES,
+                "rejection_log": [],
+            },
+        )
     )
 
     run_number = next_run_number(LOGS_DIR)
     run_id = f"run_{run_number:03d}"
     memory.record_rejections(result.get("rejection_log", []), run_id=run_id)
     log_path = LOGS_DIR / f"{run_id}.json"
-    lesson_path = OUTPUTS_DIR / "lesson_final.md"
+    lesson_path = OUTPUTS_DIR / f"lesson_{run_id}.md"
     final_evaluation = result["evaluation"].model_dump(mode="json")
     record = {
         "run_id": run_id,
@@ -75,8 +75,14 @@ def run_application(topic: str) -> int:
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Generate and evaluate a RAG lesson.")
-    parser.add_argument("--topic", default="Introduction to RAG")
+    parser = argparse.ArgumentParser(
+        description="Generate and evaluate a beginner lesson for any topic."
+    )
+    parser.add_argument(
+        "--topic",
+        default="Introduction to RAG",
+        help="Lesson topic. RAG is only an example; any topic works.",
+    )
     return parser.parse_args(argv)
 
 

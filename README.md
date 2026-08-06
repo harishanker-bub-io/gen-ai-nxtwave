@@ -1,6 +1,6 @@
-# Self-Evaluating RAG Lesson Generator
+# Self-Evaluating Lesson Generator
 
-This project generates a beginner lesson about Retrieval-Augmented Generation (RAG), judges it against an eight-check LLM rubric plus deterministic Python checks, and retries failed lessons up to two times.
+This project generates a beginner lesson for any topic, judges it against an eight-check LLM rubric plus deterministic Python checks, and retries failed lessons up to two times.
 
 The important output is not only the lesson. Every attempt is recorded with the failed checks, reasons, feedback sent to the next attempt, and failures that were resolved. A small JSON memory stores recurring check failures across runs.
 
@@ -31,7 +31,7 @@ The lesson ships only when every check passes. There is no partial-credit pass.
 | LLM rubric | accurate and grounded, beginner language, example teaching, jargon explanation, definition, why it matters, workflow, logical flow |
 | Deterministic rules | 500+ words, 5+ level-two headings, Summary, Quiz, What is phrase, Example phrase, 3+ quiz questions, answer key, average sentence length below 20 words, every planned section heading |
 
-The evaluator receives `references/rag_facts.md`, so grounding is judged against an explicit approved fact set rather than an untestable general claim. This is intentionally not live web search.
+The `accurate_grounded` check judges whether the lesson is accurate and does not invent unsupported claims, based on the model's general knowledge. This is intentionally not live web search.
 
 ## Setup
 
@@ -55,15 +55,16 @@ The API key is never printed or committed.
 
 ## Run
 
-Run with Gemini:
+Run with Gemini. The topic is arbitrary; `Introduction to RAG` is only an example:
 
 ```powershell
 python app.py --topic "Introduction to RAG"
+python app.py --topic "Introduction to Python"
 ```
 
 The CLI writes:
 
-- `outputs/lesson_final.md` - the passing lesson, or the best failed attempt when retries are exhausted
+- `outputs/lesson_run_XXX.md` - the passing lesson, or the best failed attempt when retries are exhausted (one unique file per run)
 - `logs/run_XXX.json` - structured attempt and rejection history
 - `memory/memory.json` - recurring failure counts and improvement lessons
 
@@ -79,13 +80,11 @@ agents/                 planner, generator, evaluator, feedback
 graph/                  LessonState and LangGraph workflow
 utils/                  Gemini adapter, metrics, validator, I/O
 memory/                 persistent recurring-failure store
-references/             approved RAG facts
 prompts/                tunable prompt templates
 docs/design.md          architecture and trade-offs
 docs/loom_script.md     15-20 minute walkthrough outline
 examples/               sanitized sample audit log
 ```
-
 ## Memory behavior
 
 The store is keyed by stable check IDs rather than raw model feedback. A check is counted once per run even if it fails in multiple attempts. The next run receives at most three recurring lessons under a character cap, which prevents prompts from growing without limit.
@@ -96,5 +95,5 @@ The normal path uses one planner call, up to three generator calls, and up to th
 
 ## Design notes and limitations
 
-See [docs/design.md](docs/design.md) for the design reasoning and trade-offs. The main limitations are the small approved fact set, heuristic sentence and quiz parsing, model variability, and the lack of a human approval node. The system is a take-home project, not a production content publishing service.
+See [docs/design.md](docs/design.md) for the design reasoning and trade-offs. The main limitations are heuristic sentence and quiz parsing, model variability, and the lack of a human approval node. The system is a take-home project, not a production content publishing service.
 
