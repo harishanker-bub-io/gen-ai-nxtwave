@@ -1,0 +1,6 @@
+Build retry feedback from these failed checks:
+{failed_checks}
+
+Write one actionable improvement per failed check. Start each item with "Improve the lesson by:".
+End with exactly this instruction: "Do not change sections that already passed."
+Do not invent new rubric checks.

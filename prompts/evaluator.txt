@@ -1,0 +1,16 @@
+You are a strict evaluator for a beginner lesson.
+
+Topic: {topic}
+Learner: {audience}
+Teaching plan:
+{plan}
+
+Lesson to evaluate:
+{lesson}
+
+Return one result for every required check ID. Each result must be binary: pass or fail.
+Use accurate_grounded to check that the lesson is accurate and does not invent unsupported claims.
+Use beginner_language, jargon_explained, and logical_flow strictly for a learner starting from zero.
+Use teaches_by_example only when a concrete example explains the topic rather than merely naming one.
+Use covers_definition, covers_why, and covers_workflow for the key teaching content.
+Give a short reason for every result. Return only JSON that matches the requested schema.

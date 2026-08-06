@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "failures": {
+    "minimum_word_count": {
+      "count": 4,
+      "lesson": "Add useful explanations instead of stopping after a short overview.",
+      "last_seen": "2026-08-05T14:52:07.793819+00:00",
+      "last_reason": "Lesson has 448 words; it needs at least 500.",
+      "last_run": "run_002"
+    },
+    "minimum_h2_headings": {
+      "count": 3,
+      "lesson": "Organize the lesson with enough clear level-two headings.",
+      "last_seen": "2026-08-05T14:35:00.247359+00:00",
+      "last_reason": "Lesson has 0 level-two headings; it needs at least 5.",
+      "last_run": "run_003"
+    },
+    "has_summary": {
+      "count": 3,
+      "lesson": "Always finish with a short Summary section.",
+      "last_seen": "2026-08-05T14:35:00.247359+00:00",
+      "last_reason": "A level-two Summary heading is required.",
+      "last_run": "run_003"
+    },
+    "has_quiz": {
+      "count": 3,
+      "lesson": "Always finish the teaching content with a Quiz section.",
+      "last_seen": "2026-08-05T14:35:00.247359+00:00",
+      "last_reason": "A level-two Quiz heading is required.",
+      "last_run": "run_003"
+    },
+    "covers_definition_phrase": {
+      "count": 3,
+      "lesson": "Use an explicit What is explanation.",
+      "last_seen": "2026-08-05T14:35:00.247359+00:00",
+      "last_reason": "The lesson must explicitly use a What is explanation.",
+      "last_run": "run_003"
+    },
+    "contains_example": {
+      "count": 3,
+      "lesson": "Label and explain a concrete Example.",
+      "last_seen": "2026-08-05T14:35:00.247359+00:00",
+      "last_reason": "The lesson must include the word Example and a concrete example.",
+      "last_run": "run_003"
+    },
+    "quiz_has_questions": {
+      "count": 4,
+      "lesson": "Include at least three actual questions in the Quiz section.",
+      "last_seen": "2026-08-05T14:51:03.315005+00:00",
+      "last_reason": "The Quiz section has 2 questions; it needs at least 3.",
+      "last_run": "run_001"
+    },
+    "quiz_has_answer_key": {
+      "count": 3,
+      "lesson": "Include an Answer Key for the quiz.",
+      "last_seen": "2026-08-05T14:35:00.247359+00:00",
+      "last_reason": "The Quiz section must include an Answer Key or Answers heading.",
+      "last_run": "run_003"
+    },
+    "planned_sections_present": {
+      "count": 4,
+      "lesson": "Preserve every planned section as a level-two heading.",
+      "last_seen": "2026-08-05T14:54:51.184329+00:00",
+      "last_reason": "Missing planned headings: Why RAG Matters",
+      "last_run": "run_003"
+    },
+    "accurate_grounded": {
+      "count": 2,
+      "lesson": "Keep every factual claim inside the approved reference facts.",
+      "last_seen": "2026-08-05T14:52:07.793819+00:00",
+      "last_reason": "The evaluator did not return this required check.",
+      "last_run": "run_002"
+    },
+    "beginner_language": {
+      "count": 2,
+      "lesson": "Prefer short sentences and explain ideas as if the learner is starting from zero.",
+      "last_seen": "2026-08-05T14:52:07.793819+00:00",
+      "last_reason": "The evaluator did not return this required check.",
+      "last_run": "run_002"
+    },
+    "teaches_by_example": {
+      "count": 2,
+      "lesson": "Always include one concrete example that shows the steps, not only a definition.",
+      "last_seen": "2026-08-05T14:52:07.793819+00:00",
+      "last_reason": "The evaluator did not return this required check.",
+      "last_run": "run_002"
+    },
+    "jargon_explained": {
+      "count": 2,
+      "lesson": "Define each technical word in simple language before using it.",
+      "last_seen": "2026-08-05T14:52:07.793819+00:00",
+      "last_reason": "The evaluator did not return this required check.",
+      "last_run": "run_002"
+    },
+    "covers_definition": {
+      "count": 2,
+      "lesson": "State a plain-language definition near the beginning.",
+      "last_seen": "2026-08-05T14:52:07.793819+00:00",
+      "last_reason": "The evaluator did not return this required check.",
+      "last_run": "run_002"
+    },
+    "covers_why": {
+      "count": 2,
+      "lesson": "Explain the problem the topic solves and why the learner should care.",
+      "last_seen": "2026-08-05T14:52:07.793819+00:00",
+      "last_reason": "The evaluator did not return this required check.",
+      "last_run": "run_002"
+    },
+    "covers_workflow": {
+      "count": 2,
+      "lesson": "Teach the complete workflow in order, with the role of each step.",
+      "last_seen": "2026-08-05T14:52:07.793819+00:00",
+      "last_reason": "The evaluator did not return this required check.",
+      "last_run": "run_002"
+    },
+    "logical_flow": {
+      "count": 2,
+      "lesson": "Make each section prepare the learner for the next section.",
+      "last_seen": "2026-08-05T14:52:07.793819+00:00",
+      "last_reason": "The evaluator did not return this required check.",
+      "last_run": "run_002"
+    }
+  }
+}
