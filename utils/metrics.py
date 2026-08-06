@@ -55,17 +55,37 @@ def extract_quiz_section(text: str) -> str:
     return text[quiz_start:next_heading]
 
 
+QUESTION_MARKER_PATTERN = re.compile(
+    r"^\s*(?:#{1,6}\s+)?(?:\*\*)?Question\s+\d+\b(?:\s*[):.]\s*(?:\*\*)?\s*\S+)?",
+    re.IGNORECASE,
+)
+TRUE_FALSE_PATTERN = re.compile(
+    r"\btrue\s*/\s*false\b|\btrue\s+or\s+false\b",
+    re.IGNORECASE,
+)
+NUMBERED_QUESTION_PATTERN = re.compile(
+    r"^\s*(?:[-*]\s+|\d+[).]\s+)[^\n?]+\?\s*$",
+    re.MULTILINE,
+)
+
+
 def count_quiz_questions(text: str) -> int:
     quiz = extract_quiz_section(text)
-    answer_key_match = re.search(r"^\s*#{2,6}\s*answer\s+key\b", quiz, re.IGNORECASE | re.MULTILINE)
+    answer_key_match = re.search(
+        r"^\s*#{2,6}\s*answer\s+key\b", quiz, re.IGNORECASE | re.MULTILINE
+    )
     if answer_key_match:
         quiz = quiz[: answer_key_match.start()]
-    question_lines = re.findall(
-        r"^\s*(?:[-*]\s*)?(?:\d+[.)]\s+)?[^\n?]+\?\s*$",
-        quiz,
-        flags=re.MULTILINE,
-    )
-    return len(question_lines)
+
+    count = 0
+    for line in quiz.splitlines():
+        if QUESTION_MARKER_PATTERN.search(line):
+            count += 1
+        elif TRUE_FALSE_PATTERN.search(line):
+            count += 1
+        elif NUMBERED_QUESTION_PATTERN.search(line):
+            count += 1
+    return count
 
 
 def has_answer_key(text: str) -> bool:

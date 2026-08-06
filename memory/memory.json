@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "failures": {
+    "minimum_word_count": {
+      "count": 1,
+      "lesson": "Add useful explanations instead of stopping after a short overview.",
+      "last_seen": "2026-08-06T05:53:49.122745+00:00",
+      "last_reason": "Lesson has 448 words; it needs at least 500.",
+      "last_run": "run_003"
+    },
+    "quiz_has_questions": {
+      "count": 2,
+      "lesson": "Include at least three actual questions in the Quiz section.",
+      "last_seen": "2026-08-06T06:25:21.937554+00:00",
+      "last_reason": "The Quiz section has 0 questions; it needs at least 3.",
+      "last_run": "run_008"
+    }
+  }
+}
